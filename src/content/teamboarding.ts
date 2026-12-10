@@ -1,5 +1,6 @@
 // Contenido de Teamboarding por idioma. ES = original; EN traducido
 // con criterio empresarial. Nombres de producto (Teamboarding) sin traducir.
+import type { Locale } from "../i18n/config";
 interface Card { titulo: string; texto: string }
 interface FaqItem { pregunta: string; respuesta: string }
 // clave = nombre de la captura en src/assets/teamboarding/<idioma>/<clave>.webp.
@@ -36,7 +37,7 @@ export interface TeamboardingContent {
   cierreEnlaceLabel: string;
 }
 
-export const teamboardingContent: Record<"es" | "en" | "pt", TeamboardingContent> = {
+export const teamboardingContent: Record<Locale, TeamboardingContent> = {
   es: {
     seoTitle: "Teamboarding: el motor de datos del método | Teamcubation",
     seoDesc: "Teamboarding es la plataforma propia de Teamcubation que registra el avance de cada persona y el impacto en cada proceso, y genera los informes que recibe el sponsor.",
@@ -85,6 +86,57 @@ export const teamboardingContent: Record<"es" | "en" | "pt", TeamboardingContent
       { pregunta: "¿Cómo puede conocerla el responsable de mi empresa?", respuesta: "Podemos conversar sobre el programa que necesita su equipo y cómo se acompaña su avance con Teamboarding." },
     ],
     cierreEnlaceLabel: "Ingresar a Teamboarding",
+  },
+
+  // Español de España: tutea y usa vocabulario peninsular. Las capturas son las de ES.
+  "es-es": {
+    seoTitle: "Teamboarding: el motor de datos del método | Teamcubation",
+    seoDesc: "Teamboarding es la plataforma propia de Teamcubation que registra el avance de cada persona y el impacto en cada proceso, y genera los informes que recibe el sponsor.",
+    kicker: "Teamboarding / Nuestra tecnología",
+    heroH1: "Teamboarding: así medimos el avance y el impacto de la adopción de la IA.",
+    heroSub: "Detrás de cada entrenamiento: datos.",
+    heroBajada: "Teamboarding es la plataforma propia de Teamcubation que registra el avance de cada persona y el impacto en cada proceso, personaliza el entrenamiento y genera los informes que recibe el sponsor.",
+    heroNota: "El sponsor es el responsable del programa dentro de tu empresa. Los datos acompañan el trabajo de los mentores y permiten seguir el recorrido del equipo.",
+    heroImgAlt: "Mural de placas de hormigón donde figuras registran el avance del equipo",
+    chips: ["Personas", "Procesos", "Informes"],
+    accesoPregunta: "¿Ya participas en un programa?",
+    accesoLabel: "Entrar en Teamboarding",
+    registraH2: "¿Qué registra Teamboarding?",
+    registra: [
+      { titulo: "Impacto en lo trabajado.", texto: "El trabajo sobre el proceso, la aplicación o el desarrollo que aborda cada participante, según el programa." },
+      { titulo: "Crecimiento de habilidades.", texto: "El avance de las personas a lo largo del entrenamiento, para acompañar su recorrido y adaptar el trabajo a su nivel." },
+      { titulo: "Participación en el programa.", texto: "Asistencia, horas de mentoría y satisfacción de participantes y responsables: información para seguir cómo se desarrolla el entrenamiento." },
+    ],
+    infoH2: "Información que sirve para acompañar al equipo.",
+    informacion: [
+      { titulo: "Informes de avance e impacto.", texto: "Los responsables del programa reciben información sobre el recorrido de las personas y el trabajo sobre los procesos." },
+      { titulo: "Guías y resúmenes.", texto: "El entrenamiento deja materiales de referencia que ayudan a recuperar y reutilizar lo trabajado." },
+      { titulo: "Un recorrido que se adapta.", texto: "La información registrada ayuda a personalizar el acompañamiento según el nivel y el avance de cada participante." },
+    ],
+    mentoriaH2: "Mentoría humana y guiada por datos.",
+    mentoriaP: "El mentor trabaja junto a las personas. Teamboarding aporta información para acompañar ese trabajo. Son los dos motores del método de Teamcubation: experiencia humana y seguimiento del recorrido con IA.",
+    linkMetodologia: "Conoce la metodología",
+    linkServicios: "Compara los programas",
+    discoImgAlt: "Figuras empujando juntas un disco ámbar sobre una placa de hormigón",
+    pantallasH2: "Así funcionan las mentorías en Teamboarding.",
+    pantallasP: "Del diagnóstico inicial a la valoración de cada sesión: así acompaña Teamboarding el trabajo de mentores y participantes.",
+    pantallasPestanasLabel: "Funciones de Teamboarding",
+    pantallas: [
+      { clave: "relevamiento-inicial", pestana: "Diagnóstico inicial", titulo: "El punto de partida de cada persona.", texto: "Antes de la primera mentoría, cada participante habla con un agente de IA sobre su proceso, sus herramientas y sus datos. Teamboarding resume el nivel del equipo y las oportunidades de automatización, y el mentor llega con ese contexto.", alt: "Diagnóstico inicial en Teamboarding: participantes que lo han completado, madurez del equipo en IA, principales oportunidades de automatización y mapa de habilidades por persona" },
+      { clave: "agenda", pestana: "Agenda", titulo: "Cada persona reserva sus mentorías.", texto: "Los participantes eligen día y hora en la agenda del programa, junto con las charlas y los workshops. Teamboarding lleva la cuenta de las horas de mentoría de cada equipo.", alt: "Calendario semanal de Teamboarding con mentorías, charlas y workshops, y el panel para reservar una sesión con las horas disponibles" },
+      { clave: "mentoria-en-vivo", pestana: "Mentoría en directo", titulo: "Sesiones sobre el trabajo real.", texto: "Mentor y participante trabajan sobre el proceso que quieren mejorar, con el orden del día de la sesión a la vista. Teamboarding registra la sesión, las notas y los próximos pasos.", alt: "Mentoría individual por videollamada, con el orden del día, notas tomadas por la IA y tareas pendientes" },
+      { clave: "resumen-ia", pestana: "Resumen con IA", titulo: "Lo trabajado queda registrado.", texto: "Al terminar, cada sesión queda grabada con su transcripción, un resumen, las decisiones clave, las tareas pendientes y el foco de la siguiente sesión.", alt: "Grabación de una mentoría con capítulos, transcripción y un resumen generado por IA con decisiones clave y tareas pendientes" },
+      { clave: "charlas-workshops", pestana: "Charlas y workshops", titulo: "Encuentros para todo el grupo.", texto: "Las charlas, los workshops y los Show & Tell del programa, con agenda, inscripción y grabaciones para ver después.", alt: "Próximas charlas y workshops del programa en Teamboarding, con su agenda, inscritos y grabaciones" },
+      { clave: "nps-feedback", pestana: "NPS y feedback", titulo: "La opinión de los participantes, sesión a sesión.", texto: "Después de cada encuentro, los participantes valoran la sesión y dejan sus comentarios. El NPS y un resumen con IA muestran qué funciona y qué conviene ajustar.", alt: "Panel de NPS y feedback en Teamboarding: NPS del programa, evolución por semana, puntuación por tipo de sesión y últimos comentarios" },
+    ],
+    pantallasNota: "Pantallas de Teamboarding con datos de ejemplo.",
+    faqH2: "Preguntas sobre Teamboarding.",
+    faqs: [
+      { pregunta: "¿Teamboarding es parte de Teamcubation?", respuesta: "Sí. Teamboarding es nuestra plataforma propia. Funciona como copiloto del mentor: ordena el proceso, vela por su cumplimiento y hace visibles el avance y los resultados en tiempo real." },
+      { pregunta: "¿La plataforma sustituye al mentor?", respuesta: "El trabajo del mentor y los datos de Teamboarding se complementan. La persona entrena con acompañamiento experto; la plataforma registra información para seguir y personalizar el recorrido." },
+      { pregunta: "¿Cómo puede conocerla el responsable de mi empresa?", respuesta: "Podemos hablar sobre el programa que necesita tu equipo y cómo se acompaña su avance con Teamboarding." },
+    ],
+    cierreEnlaceLabel: "Entrar en Teamboarding",
   },
 
   en: {

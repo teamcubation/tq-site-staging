@@ -3,7 +3,7 @@ import Cta from "./Cta.astro";
 import { rutas, ruta, rutaPrograma, conBarra, blogUrl } from "../i18n/routes";
 import { ui } from "../i18n/ui";
 import { getServicios } from "../data/servicios";
-import { defaultLocale, locales, type Locale } from "../i18n/config";
+import { defaultLocale, langTag, locales, type Locale } from "../i18n/config";
 
 interface Props {
   lang?: Locale;
@@ -20,6 +20,7 @@ const MENU_GRUPOS: { keys: string[]; titulo: Record<Locale, string> }[] = [
     keys: ["starter", "booster", "intensivo"],
     titulo: {
       es: "IA para el trabajo diario de sus equipos",
+      "es-es": "IA para el trabajo diario de tus equipos",
       en: "AI for your teams' everyday work",
       pt: "IA para o trabalho diário das suas equipes",
     },
@@ -28,6 +29,7 @@ const MENU_GRUPOS: { keys: string[]; titulo: Record<Locale, string> }[] = [
     keys: ["builders", "vibecode"],
     titulo: {
       es: "IA para procesos cross área o masivos",
+      "es-es": "IA para procesos transversales o a gran escala",
       en: "AI for cross-area or large-scale processes",
       pt: "IA para processos entre áreas ou em escala",
     },
@@ -36,6 +38,7 @@ const MENU_GRUPOS: { keys: string[]; titulo: Record<Locale, string> }[] = [
     keys: ["dev", "incubation"],
     titulo: {
       es: "Talento y capacidad IT",
+      "es-es": "Talento y capacidad tecnológica",
       en: "IT talent and capability",
       pt: "Talento e capacidade de IT",
     },
@@ -124,7 +127,7 @@ const menuServicios = MENU_GRUPOS.map((g) => ({
             aria-label="Idioma"
             data-lang-toggle
           >
-            <span>{lang.toUpperCase()}</span>
+            <span>{ui[lang].idiomas[lang]}</span>
             <svg class="lang__chevron" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true">
               <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
@@ -134,7 +137,7 @@ const menuServicios = MENU_GRUPOS.map((g) => ({
               .filter((loc) => loc !== lang && translations[loc])
               .map((loc) => (
                 <li role="none">
-                  <a role="menuitem" href={conBarra(translations[loc]!)} hreflang={loc} title={ui[loc].langNombre}>{loc.toUpperCase()}</a>
+                  <a role="menuitem" href={conBarra(translations[loc]!)} hreflang={langTag[loc]} lang={langTag[loc]} title={ui[loc].langNombre}>{ui[lang].idiomas[loc]}</a>
                 </li>
               ))}
           </ul>
@@ -284,6 +287,7 @@ const menuServicios = MENU_GRUPOS.map((g) => ({
     padding: 6px 12px;
     text-align: center;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 160ms ease-out;
   }
   .lang__menu a:hover { background: var(--color-superficie-hover); }
@@ -351,14 +355,15 @@ const menuServicios = MENU_GRUPOS.map((g) => ({
     .nav-svc__titulo { min-height: 0; font-size: 17px; }
     .nav-svc__items a { font-size: var(--fs-secundario); font-weight: var(--peso-cuerpo); white-space: normal; }
 
-    /* En el menú mobile: los 3 idiomas en fila (sin dropdown). */
-    .lang { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+    /* En el menú mobile: los idiomas en fila (sin dropdown); en pantallas muy angostas, en dos. */
+    .lang { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
     .lang__toggle { pointer-events: none; cursor: default; }
     .lang__chevron { display: none; }
     .lang__menu {
       position: static;
       display: flex !important;
       flex-direction: row;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 0;
       background: transparent;

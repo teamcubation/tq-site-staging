@@ -1,5 +1,6 @@
 // Contenido de Contacto por idioma. ES = original; EN traducido con criterio
 // empresarial (pendiente de revisión humana). PT reutiliza ES.
+import type { Locale } from "../i18n/config";
 interface AyudaItem { titulo: string; texto: string }
 interface Faq { pregunta: string; respuesta: string }
 interface SelectOption { value: string; label: string }
@@ -43,7 +44,7 @@ export interface ContactoContent {
   linkFinal: string;
 }
 
-export const contactoContent: Record<"es" | "en" | "pt", ContactoContent> = {
+export const contactoContent: Record<Locale, ContactoContent> = {
   es: {
     seoTitle: "Contacto | Teamcubation",
     seoDesc: "Conversemos sobre el próximo paso de su equipo: qué proceso necesita mejorar, qué quiere construir y qué programa se ajusta a su necesidad.",
@@ -96,6 +97,62 @@ export const contactoContent: Record<"es" | "en" | "pt", ContactoContent> = {
       { pregunta: "¿Puedo contactar si mi empresa todavía no usa IA?", respuesta: "Sí. Podemos revisar el punto de partida y evaluar si conviene empezar con Starter AI o realizar un Discovery para priorizar oportunidades." },
     ],
     linkFinal: "Comparar los programas de Teamcubation",
+  },
+
+  // Español de España: tutea y usa vocabulario peninsular. Los value del perfil son los de ES
+  // (los recibe la API del formulario).
+  "es-es": {
+    seoTitle: "Contacto | Teamcubation",
+    seoDesc: "Hablemos del próximo paso de tu equipo: qué proceso necesitas mejorar, qué quieres construir y qué programa se ajusta a tu necesidad.",
+    migaHome: "Inicio",
+    migaActual: "Contacto",
+    heroH1: "Hablemos",
+    heroP: "Cuéntanos qué proceso necesitas mejorar, qué quieres construir y cómo trabaja hoy tu equipo. En una conversación con Teamcubation podemos identificar qué programa se ajusta a tu necesidad y qué información hace falta para definir el primer paso.",
+    agendarIntro: "¿Prefieres una llamada? Elige día y hora en nuestra agenda.",
+    agendar: "Reservar una llamada",
+    form: {
+      intro: "O escríbenos y te respondemos en menos de 48 horas laborables.",
+      perfilLabel: "Tu perfil",
+      perfilPlaceholder: "Elige el que mejor te defina",
+      perfilOpciones: [
+        { value: "empresa", label: "Represento a una empresa" },
+        { value: "rrhh", label: "Trabajo en RR. HH. o desarrollo de talento" },
+        { value: "tech", label: "Dirijo un equipo de tecnología" },
+        { value: "persona", label: "Quiero formarme a título individual" },
+        { value: "otro", label: "Otro" },
+      ],
+      nombreLabel: "Nombre",
+      emailLabel: "Correo electrónico",
+      telLabel: "Teléfono",
+      telPaisPlaceholder: "País",
+      telPaisAria: "Prefijo del país",
+      telAreaPlaceholder: "Prefijo",
+      telAreaAria: "Prefijo de zona",
+      telNumeroPlaceholder: "Número",
+      telNumeroAria: "Número",
+      mensajeLabel: "Tu mensaje",
+      mensajePlaceholder: "Qué proceso necesitas mejorar, qué quieres construir y cómo trabaja hoy tu equipo.",
+      trampaLabel: "No rellenes este campo",
+      error: "Elige tu perfil y rellena tu nombre, un correo electrónico válido y el mensaje.",
+      errorEnvio: "Se ha producido un error al enviar el formulario. Por favor, inténtalo de nuevo.",
+      boton: "Enviar mensaje",
+      enviando: "Enviando...",
+    },
+    exito: {
+      h2: "Hemos recibido tu mensaje.",
+      p: "Nos pondremos en contacto contigo en menos de 48 horas laborables para concertar la conversación.",
+    },
+    ayudaH2: "¿Qué nos ayuda a entender tu necesidad?",
+    ayuda: [
+      { titulo: "El equipo.", texto: "Quiénes participan y qué experiencia tienen usando la IA o desarrollando software." },
+      { titulo: "El punto de partida.", texto: "Qué herramientas usan hoy y qué resultado quieren conseguir." },
+    ],
+    faqH2: "Antes de hablar.",
+    faqs: [
+      { pregunta: "¿Necesito haber elegido un programa?", respuesta: "No. Podemos hablar del objetivo de tu equipo y valorar qué programa corresponde." },
+      { pregunta: "¿Puedo contactar si mi empresa todavía no usa la IA?", respuesta: "Sí. Podemos revisar el punto de partida y valorar si conviene empezar con Starter AI o hacer un Discovery para priorizar oportunidades." },
+    ],
+    linkFinal: "Compara los programas de Teamcubation",
   },
 
   en: {

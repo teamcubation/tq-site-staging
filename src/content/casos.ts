@@ -1,4 +1,4 @@
-// Contenido de Clientes (Casos) por idioma. ES = original (v2); EN traducido con
+// Contenido de Clientes (Casos) por idioma. ES = original (v2); ES-ES adaptado al español de España (tuteo); EN traducido con
 // criterio empresarial (pendiente de revisión humana). Nombres de clientes (marca)
 // no se traducen; los países sí.
 import type { Locale } from "../i18n/config";
@@ -25,7 +25,7 @@ export interface CasosContent {
   cierreTexto: string;
 }
 
-export const casosContent: Record<"es" | "en" | "pt", CasosContent> = {
+export const casosContent: Record<Locale, CasosContent> = {
   es: {
     seoTitle: "Clientes: impacto medible con IA | Teamcubation",
     seoDesc: "Conozca la trayectoria de Teamcubation: más de 90 empresas líderes en 6 países. Entre sus clientes están Mercado Libre y Banco Comafi.",
@@ -49,6 +49,32 @@ export const casosContent: Record<"es" | "en" | "pt", CasosContent> = {
       { label: "Comparar los programas", href: "/servicios/" },
     ],
     cierreTexto: "Conversemos sobre cómo potenciar su compañía con IA.",
+  },
+
+  "es-es": {
+    seoTitle: "Clientes: impacto medible con IA | Teamcubation",
+    seoDesc: "Conoce la trayectoria de Teamcubation: más de 90 empresas líderes en 6 países. Entre sus clientes están Mercado Libre y Banco Comafi.",
+    kicker: "Clientes",
+    heroH1: "La experiencia de Teamcubation trabajando con empresas.",
+    heroBajada: "Teamcubation opera actualmente en 6 países —Argentina, Brasil, Uruguay, Chile, Colombia y España— y ofrece sus programas en remoto a equipos de cualquier lugar. Más de 90 empresas líderes confían en nosotros, entre ellas Mercado Libre, Coca-Cola Latam y Visa.",
+    heroImgAlt: "Equipo reunido alrededor de una mesa de trabajo",
+    industriasH2: "Equipos y procesos en distintos sectores.",
+    stats: [
+      { num: "+90", lbl: "Más de 90 empresas líderes." },
+      { num: "6", lbl: "6 países." },
+      { lbl: "Nuestra trayectoria incluye empresas de banca, salud, logística, energía y tecnología." },
+    ],
+    clientesH3: "Entre nuestros clientes.",
+    impactoH2: "Impacto en los procesos abordados.",
+    destacado: "Teamcubation registra resultados de hasta un 35% de eficiencia en los procesos abordados.",
+    nota: "Es un resultado agregado de la experiencia de Teamcubation. No representa una media ni una mejora general de toda la empresa, y no se atribuye a cada cliente mencionado en esta página.",
+    partidaH2: "El punto de partida es una necesidad concreta.",
+    partidaP: "Un proceso que hay que automatizar, un equipo que empieza a usar la IA o un producto que hay que construir. El trabajo de Teamcubation parte de esa necesidad y de la capacidad que la empresa quiere desarrollar en las personas.",
+    links: [
+      { label: "Conoce la metodología", href: "/es-es/metodologia/" },
+      { label: "Compara los programas", href: "/es-es/servicios/" },
+    ],
+    cierreTexto: "Hablemos de cómo impulsar tu empresa con la IA.",
   },
 
   en: {

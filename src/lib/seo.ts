@@ -39,6 +39,7 @@ export const ids = {
 // Países donde opera (según el copy del sitio), con el nombre en cada idioma.
 const PAISES: Record<Locale, string[]> = {
   es: ["Argentina", "Brasil", "Uruguay", "Chile", "Colombia", "España"],
+  "es-es": ["Argentina", "Brasil", "Uruguay", "Chile", "Colombia", "España"],
   en: ["Argentina", "Brazil", "Uruguay", "Chile", "Colombia", "Spain"],
   pt: ["Argentina", "Brasil", "Uruguai", "Chile", "Colômbia", "Espanha"],
 };
@@ -48,7 +49,7 @@ const areaServed = (lang: Locale) => PAISES[lang].map((name) => ({ "@type": "Cou
 const FUNDADORES = ["mariano-wechsler", "diego-jolodenco"];
 
 // Códigos BCP-47 por idioma (para inLanguage de schema.org).
-export const langCode: Record<string, string> = { es: "es-AR", en: "en", pt: "pt-BR" };
+export const langCode: Record<string, string> = { es: "es-AR", "es-es": "es-ES", en: "en", pt: "pt-BR" };
 
 /** Organization — se incluye en todas las páginas (fuente para @id refs). */
 export function organizationSchema(lang: Locale) {

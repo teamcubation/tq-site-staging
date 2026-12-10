@@ -6,7 +6,7 @@
 >
 > A Teamcubation é uma empresa de training tech que treina as equipes das empresas para adotar IA e construir tecnologia sobre os seus próprios processos e projetos, com mentores especialistas e acompanhamento no Teamboarding, a sua plataforma própria. «A experiência não se ensina: se treina.»
 
-This file covers the content of teamcubation.com in three equivalent sections: English, Español and Português. Spanish is the site's root language (https://teamcubation.com/); English lives under https://teamcubation.com/en/ and Brazilian Portuguese under https://teamcubation.com/pt/. Program page slugs are the same in all three languages (for example /servicios/booster-ai/, /en/services/booster-ai/ and /pt/servicos/booster-ai/).
+This file covers the content of teamcubation.com in three equivalent sections: English, Español and Português. Spanish is the site's root language (https://teamcubation.com/); English lives under https://teamcubation.com/en/ and Brazilian Portuguese under https://teamcubation.com/pt/. Program page slugs are the same in all three languages (for example /servicios/booster-ai/, /en/services/booster-ai/ and /pt/servicos/booster-ai/). The Spanish section describes the Latin American Spanish site; the same content in Spanish from Spain lives under https://teamcubation.com/es-es/, with the same paths as the root (for example /es-es/servicios/booster-ai/).
 
 ## English
 

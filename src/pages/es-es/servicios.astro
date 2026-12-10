@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ServiciosBody from "../../components/pages/ServiciosBody.astro";
+import { serviciosContent } from "../../content/servicios";
+import { serviciosEsEs, ORDEN } from "../../data/servicios";
+import { breadcrumbSchema, itemListSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = serviciosContent["es-es"];
+const translations = traducciones("servicios");
+const lista = itemListSchema(
+  ORDEN.map((k) => ({
+    nombre: serviciosEsEs[k].nombre,
+    slug: `/es-es/servicios/${serviciosEsEs[k].slug.replace("/servicios/", "")}`,
+  })),
+  "/es-es/servicios"
+);
+const schema = [
+  breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Servicios", path: "/es-es/servicios" }]),
+  lista,
+];
+---
+
+<Layout title={c.seoTitle} description={c.seoDesc} lang="es-es" translations={translations} schema={schema} webPage={{ type: "CollectionPage", mainEntity: lista["@id"] }}>
+  <ServiciosBody lang="es-es" />
+</Layout>

@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../../../layouts/Layout.astro";
+import ProgramaBody from "../../../components/pages/ProgramaBody.astro";
+import { serviciosEsEs, ORDEN } from "../../../data/servicios";
+import { serviceSchema, breadcrumbSchema, faqSchema, SITE } from "../../../lib/seo";
+import { traduccionesPrograma } from "../../../i18n/routes";
+
+export const getStaticPaths = (() => {
+  return ORDEN.map((key) => {
+    const svc = serviciosEsEs[key];
+    return {
+      params: { slug: svc.slug.replace("/servicios/", "") },
+      props: { svc },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { svc } = Astro.props;
+const slug = svc.slug.replace("/servicios/", "");
+const translations = traduccionesPrograma(svc.slug);
+const url = `${SITE.url}/es-es/servicios/${slug}`;
+const service = serviceSchema(svc, "es-es", url);
+const schema = [
+  service,
+  breadcrumbSchema([
+    { name: "Inicio", path: "/es-es/" },
+    { name: "Servicios", path: "/es-es/servicios" },
+    { name: svc.nombre, path: `/es-es/servicios/${slug}` },
+  ]),
+  faqSchema(`/es-es/servicios/${slug}`, svc.faqs.map((f) => ({ pregunta: f.q, respuesta: f.a })), "es-es"),
+];
+---
+
+<Layout title={svc.title} description={svc.meta} lang="es-es" translations={translations} schema={schema} webPage={{ mainEntity: service["@id"] }}>
+  <ProgramaBody svc={svc} lang="es-es" />
+</Layout>

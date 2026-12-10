@@ -1,0 +1,24 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContactoBody from "../../components/pages/ContactoBody.astro";
+import { contactoContent } from "../../content/contacto";
+import { breadcrumbSchema, faqSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = contactoContent["es-es"];
+const translations = traducciones("contacto");
+---
+
+<Layout
+  title={c.seoTitle}
+  description={c.seoDesc}
+  lang="es-es"
+  translations={translations}
+  schema={[
+    breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Contacto", path: "/es-es/contacto" }]),
+    faqSchema("/es-es/contacto", c.faqs, "es-es"),
+  ]}
+  webPage={{ type: "ContactPage" }}
+>
+  <ContactoBody lang="es-es" />
+</Layout>

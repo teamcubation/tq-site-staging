@@ -1,5 +1,6 @@
 // Contenido del Home por idioma. ES = original (render v2); EN traducido con
 // criterio empresarial (pendiente de revisión humana). PT: pendiente.
+import type { Locale } from "../i18n/config";
 import type { HeroContent } from "../components/home/HeroHome.astro";
 import type { CapasContent } from "../components/home/CapasApiladas.astro";
 
@@ -46,7 +47,7 @@ export interface HomeContent {
   };
 }
 
-export const homeContent: Record<"es" | "en" | "pt", HomeContent> = {
+export const homeContent: Record<Locale, HomeContent> = {
   es: {
     hero: {
       eyebrow: "La inversión en IA necesita adopción.",
@@ -144,6 +145,106 @@ export const homeContent: Record<"es" | "en" | "pt", HomeContent> = {
       criterioFoto: "Una mentora señala la pantalla de una laptop junto a un colaborador que toma notas",
       resultadoFoto: "Equipo mirando un resultado en pantalla",
       airankImg: "Escalones de concreto que equipos verdes suben con piezas de vidrio lima y resina ámbar, mientras un mentor naranja señala desde arriba",
+    },
+  },
+  // Español de España: tutea y usa vocabulario peninsular.
+  "es-es": {
+    hero: {
+      eyebrow: "La inversión en IA necesita adopción.",
+      tituloHtml:
+        '¿Tu empresa está aprovechando todo <span class="resaltado">el potencial de la IA?</span>',
+      subhead: "Entrenamos a tus equipos para adoptar la IA con impacto real en el negocio.",
+      bajadaHtml:
+        "A diferencia de un curso, tus profesionales aprenden, guiados por nuestros mentores expertos, trabajando en procesos y proyectos reales de su día a día.<br />Porque la experiencia no se enseña: se entrena.",
+    },
+    capacidad: {
+      h2: "Desarrollamos la capacidad de tu empresa para usar y construir la tecnología que necesita.",
+      listaIntro: "En Teamcubation entrenamos a los equipos sobre sus propios procesos y proyectos:",
+      bullets: [
+        "Acompañamos a las personas no técnicas que necesitan incorporar la IA a su trabajo.",
+        "También formamos a nuevos desarrolladores mientras construyen el software que la empresa necesita.",
+      ],
+      p: "La experiencia que se construye haciendo queda en las personas y les permite afrontar el siguiente reto con más autonomía.",
+      chips: ["Procesos reales", "Experiencia", "Capacidad"],
+      link: { label: "Conoce nuestra metodología", href: "/es-es/metodologia/" },
+    },
+    dosfotos: {
+      criterioH2Html: 'El <span class="resaltado">criterio</span> se forma haciendo.',
+      criterioP:
+        "Tener acceso a una herramienta es el principio. Aprender a pensar de forma sistémica, elegir qué problema resolver, entender cómo funciona una solución y valorar cómo implantarla exige ponerse manos a la obra sobre el trabajo real.",
+      criterioLink: { label: "Conoce nuestra metodología", href: "/es-es/metodologia/" },
+      capacidadH2: "La capacidad queda en las personas.",
+      panelP:
+        "Nuestro objetivo es que cada equipo pueda mantener lo que construye y resolver el siguiente problema con más autonomía.",
+    },
+    capas: {
+      grande: "¿Qué podemos conseguir juntos?",
+      headH2: "Un punto de partida para cada equipo.",
+      intro:
+        "Desde aplicar la IA en las tareas cotidianas hasta construir software y formar desarrolladores. Cada equipo empieza según lo que necesita resolver y la experiencia que ya tiene.",
+      capas: [
+        {
+          titulo:
+            "Que las personas de tu empresa aprovechen todo el potencial de la IA para trabajar con mayor eficiencia.",
+          prefijo: "Capa de superficie — equipos de negocio.",
+          desc: "Tus equipos conocen las tareas que necesitan mejorar. El entrenamiento parte de ese conocimiento y trabaja sobre sus herramientas y procesos, centrado en la adopción.",
+          imgAlt: "Profesionales verdes y un mentor naranja moviendo una esfera lima sobre un bloque de hormigón",
+          programas: [
+            { nombre: "Starter AI", href: "/es-es/servicios/starter-ai/", desc: "Equipos sin experiencia previa aprenden a usar la IA en sus tareas y con las herramientas que ya tienen.", dato: "Un mes." },
+            { nombre: "Booster AI", href: "/es-es/servicios/booster-ai/", desc: "Equipos de negocio automatizan sus propios procesos con IA y agentes, acompañados por mentores expertos.", dato: "Cinco semanas." },
+            { nombre: "Booster AI Intensivo", href: "/es-es/servicios/booster-ai-intensivo/", desc: "Seis personas en tres parejas construyen una primera automatización real por pareja, en un piloto acotado.", dato: "Una semana." },
+          ],
+        },
+        {
+          titulo: "Que las personas más avanzadas en el uso de la IA puedan construir tecnología.",
+          prefijo: "Capa intermedia — construcción con IA.",
+          desc: "Los perfiles de negocio pueden crear herramientas internas. Los perfiles técnicos pueden profundizar en integraciones y procesos de mayor complejidad.",
+          imgAlt: "Equipos verdes y naranjas construyendo estructuras de hormigón con anillos ámbar y piezas lima",
+          programas: [
+            { nombre: "VibeCode Studio", href: "/es-es/servicios/vibecode-studio/", desc: "Equipos que ya usan la IA construyen microaplicaciones de negocio, sin programación tradicional.", dato: "Dos meses." },
+            { nombre: "AI Builders", href: "/es-es/servicios/ai-builders/", desc: "Perfiles técnicos se forman para construir automatizaciones complejas e integraciones entre sistemas dentro de su empresa.", dato: "Cuatro meses, a jornada completa." },
+          ],
+        },
+        {
+          titulo: "Incorporar talento y habilidades tecnológicas a tu equipo.",
+          prefijo: "Núcleo tecnológico — equipos de desarrollo.",
+          desc: "Entrenamos a los equipos de desarrollo para incorporar la IA y formamos desarrolladores mientras construyen el software que la empresa necesita.",
+          imgAlt: "Torre densa de hormigón en contrapicado que equipos verdes y naranjas escalan con piezas lima y ámbar",
+          programas: [
+            { nombre: "Booster AI Dev", href: "/es-es/servicios/booster-ai-dev/", desc: "Equipos de desarrollo incorporan herramientas y agentes de IA en su sprint y sus repositorios.", dato: "Un mes." },
+            { nombre: "Incubation", href: "/es-es/servicios/incubation/", desc: "Software construido mientras se forman los desarrolladores que después pueden incorporarse a tu equipo.", dato: "Seis meses." },
+          ],
+        },
+      ],
+    },
+    airank: {
+      eyebrow: "Diagnóstico · gratuito",
+      h2: "¿Cómo usan la IA las personas de tu organización?",
+      intro: "Antes de elegir un programa, conviene saber de dónde parte cada persona.",
+      cardTitulo: "AI Rank",
+      cardDesc: "Diagnóstico gratuito de adopción de IA. Mide el nivel real de cada persona por rol y por dimensión.",
+      bullets: [
+        "La distancia entre el nivel actual y el que necesita tu empresa",
+        "Qué programa corresponde según la brecha",
+        "Gratuito y sin compromiso.",
+      ],
+      accion: "Hacer el diagnóstico",
+    },
+    evidencia: {
+      h2: "Experiencia construida con empresas de distintos sectores.",
+      p: "Trabajamos con más de 90 empresas líderes en Argentina, Brasil, Uruguay, Chile, Colombia y España. Entre nuestros clientes hay empresas como Mercado Libre, Coca-Cola y Visa.",
+      stats: [
+        { num: "+90", lbl: "Más de 90 empresas líderes." },
+        { num: "6", lbl: "6 países: Argentina, Brasil, Uruguay, Chile, Colombia y España." },
+        { num: "35%", lbl: "Hasta un 35% de mejora de eficiencia en los procesos en los que trabajamos." },
+      ],
+      link: { label: "Conoce nuestra trayectoria", href: "/es-es/casos/" },
+    },
+    alts: {
+      capacidadImg: "Torre de hormigón blanco en contrapicado que equipos verdes y naranjas escalan con piezas ámbar y lima",
+      criterioFoto: "Una mentora señala la pantalla de un portátil junto a un profesional que toma notas",
+      resultadoFoto: "Equipo mirando un resultado en pantalla",
+      airankImg: "Escalones de hormigón que equipos verdes suben con piezas de vidrio lima y resina ámbar, mientras un mentor naranja señala desde arriba",
     },
   },
 

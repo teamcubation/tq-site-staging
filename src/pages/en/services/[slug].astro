@@ -5,6 +5,7 @@ import ProgramaBody from "../../../components/pages/ProgramaBody.astro";
 import { serviciosEn, ORDEN } from "../../../data/servicios";
 import { serviceSchema, breadcrumbSchema, faqSchema } from "../../../lib/seo";
 import { SITE } from "../../../lib/seo";
+import { traduccionesPrograma } from "../../../i18n/routes";
 
 export const getStaticPaths = (() => {
   return ORDEN.map((key) => {
@@ -19,7 +20,7 @@ export const getStaticPaths = (() => {
 const { svc } = Astro.props;
 const slug = svc.slug.replace("/servicios/", "");
 const url = `${SITE.url}/en/services/${slug}`;
-const translations = { es: svc.slug, en: `/en/services/${slug}`, pt: `/pt/servicos/${slug}` };
+const translations = traduccionesPrograma(svc.slug);
 const service = serviceSchema(svc, "en", url);
 const schema = [
   service,

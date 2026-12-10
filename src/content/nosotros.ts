@@ -1,5 +1,6 @@
-// Contenido de Nosotros por idioma. ES = original; EN traducido con
+// Contenido de Nosotros por idioma. ES = original; ES-ES adaptado al español de España (tuteo); EN traducido con
 // criterio empresarial (pendiente de revisión humana).
+import type { Locale } from "../i18n/config";
 interface ConviccionBloque { h3: string; pHtml: string }
 interface Fundador { nombre: string; rol: string; linkedin: string; foto: string }
 interface Enlace { label: string; href: string }
@@ -23,7 +24,7 @@ export interface NosotrosContent {
   criterioLinks: Enlace[];
 }
 
-export const nosotrosContent: Record<"es" | "en" | "pt", NosotrosContent> = {
+export const nosotrosContent: Record<Locale, NosotrosContent> = {
   es: {
     seoTitle: "Qué es Teamcubation: historia y equipo",
     seoDesc: "Teamcubation fue fundada en 2021 en Buenos Aires por Mariano Wechsler y Diego Jolodenco. Conozca su historia y su método de entrenamiento.",
@@ -65,6 +66,50 @@ export const nosotrosContent: Record<"es" | "en" | "pt", NosotrosContent> = {
       { label: "Conocer la metodología", href: "/metodologia/" },
       { label: "Conocer Teamboarding", href: "/teamboarding/" },
       { label: "Prensa y entrevistas", href: "/prensa/" },
+    ],
+  },
+
+  "es-es": {
+    seoTitle: "Qué es Teamcubation: historia y equipo",
+    seoDesc: "Teamcubation fue fundada en 2021 en Buenos Aires por Mariano Wechsler y Diego Jolodenco. Conoce su historia y su método de entrenamiento.",
+    kicker: "Nosotros",
+    heroH1: "Qué es Teamcubation y quiénes la fundaron.",
+    heroBajada: "Teamcubation fue fundada en 2021 en Argentina por Mariano Wechsler y Diego Jolodenco. Empezó entrenando a desarrolladores júnior que ganaban experiencia y seniority construyendo software real para las empresas que los contrataban desde el principio, sin esperar a que estuvieran listos. Hoy aplica ese mismo principio a entrenar equipos en la adopción de la IA sobre su propio trabajo.",
+    heroMarca: "La experiencia no se enseña: se entrena.",
+    defQ: {
+      h2: "¿Qué es Teamcubation?",
+      ps: [
+        "Teamcubation desarrolla la capacidad de las empresas para usar y construir tecnología, entrenando a sus equipos sobre procesos y proyectos propios.",
+        "Training tech: la combinación de entrenamiento y tecnología que usamos para acompañar a los equipos. Los mentores trabajan sobre las tareas de las personas y Teamboarding hace el seguimiento de su progreso.",
+      ],
+    },
+    conviccion: {
+      h2: "Una convicción que creció con el trabajo.",
+      bloques: [
+        { h3: "2021: formar construyendo software.", pHtml: 'Teamcubation nació formando a desarrolladores mientras trabajaban en proyectos de software. Esa forma de construir experiencia es la base del programa Incubation. <a class="enlace" href="/es-es/servicios/incubation/">Conoce Incubation</a>' },
+        { h3: "Entrenar equipos para adoptar la IA.", pHtml: 'Aplicamos el mismo principio a las tareas de negocio, la automatización y la construcción con IA: que las personas desarrollen experiencia trabajando sobre necesidades que conocen. <a class="enlace" href="/es-es/servicios/">Conoce los programas</a>' },
+      ],
+    },
+    heroImgAlt: "Equipo trabajando sobre planos y procesos propios en planta",
+    fundadoresH2: "El equipo.",
+    fundadores: [
+      { nombre: "Mariano Wechsler", rol: "Cofundador y CEO", linkedin: "https://www.linkedin.com/in/marianowechsler/", foto: "mariano-wechsler" },
+      { nombre: "Diego Jolodenco", rol: "Cofundador y COO", linkedin: "https://www.linkedin.com/in/diegojolodenco/", foto: "diego-jolodenco" },
+      { nombre: "Jonathan Tapicer", rol: "CTO", linkedin: "https://www.linkedin.com/in/tapicer/", foto: "jonathan-tapicer" },
+      { nombre: "Agustín Pina", rol: "Head of Training", linkedin: "https://www.linkedin.com/in/agustin-pina/", foto: "agustin-pina" },
+      { nombre: "Tomás Estruga", rol: "Director Comercial y Alianzas", linkedin: "https://www.linkedin.com/in/tomas-estruga-892140b/", foto: "tomas-estruga" },
+      { nombre: "Tomás Muñoz", rol: "CFO", linkedin: "https://www.linkedin.com/in/tomasmunoz/", foto: "tomas-munoz" },
+      { nombre: "Florencia Díaz", rol: "Head of People", linkedin: "https://www.linkedin.com/in/mariaflorenciadiaz/", foto: "florencia-diaz" },
+    ],
+    criterioImgAlt: "Mentora trabajando junto a un participante en su propia tarea",
+    criterioH2Html: 'El <span class="resaltado">criterio</span> se forma haciendo.',
+    criterioP: "El criterio es saber qué problema abordar, si la IA puede ayudar a resolverlo y cómo plantearlo. Se forma decidiendo sobre problemas propios, no sobre casos de ejemplo. Nuestros mentores no dan respuestas: preguntan por qué, hasta que el equipo reconoce el patrón y lo aplica por su cuenta.",
+    criterioPaises: "Teamcubation ha trabajado con más de 90 empresas líderes en 6 países: Argentina, Brasil, Uruguay, Chile, Colombia y España.",
+    criterioLinks: [
+      { label: "Conoce nuestra trayectoria", href: "/es-es/casos/" },
+      { label: "Conoce la metodología", href: "/es-es/metodologia/" },
+      { label: "Conoce Teamboarding", href: "/es-es/teamboarding/" },
+      { label: "Prensa y entrevistas", href: "/es-es/prensa/" },
     ],
   },
 

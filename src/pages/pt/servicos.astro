@@ -4,9 +4,10 @@ import ServiciosBody from "../../components/pages/ServiciosBody.astro";
 import { serviciosContent } from "../../content/servicios";
 import { serviciosPt, ORDEN } from "../../data/servicios";
 import { breadcrumbSchema, itemListSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
 
 const c = serviciosContent.pt;
-const translations = { es: "/servicios", en: "/en/services", pt: "/pt/servicos" };
+const translations = traducciones("servicios");
 const lista = itemListSchema(
   ORDEN.map((k) => ({
     nombre: serviciosPt[k].nombre,

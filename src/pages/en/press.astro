@@ -3,9 +3,10 @@ import Layout from "../../layouts/Layout.astro";
 import PrensaBody from "../../components/pages/PrensaBody.astro";
 import { prensaContent, todasLasNotas, ACTUALIZADO, faqsPrensa } from "../../content/prensa";
 import { breadcrumbSchema, faqSchema, prensaSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
 
 const c = prensaContent.en;
-const translations = { es: "/prensa", en: "/en/press", pt: "/pt/imprensa" };
+const translations = traducciones("prensa");
 const lista = prensaSchema(todasLasNotas.map((n) => ({ titulo: n.titulo.en, url: n.url })), "/en/press");
 ---
 

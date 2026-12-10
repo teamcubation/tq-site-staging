@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import MetodologiaBody from "../../components/pages/MetodologiaBody.astro";
+import { metodologiaContent } from "../../content/metodologia";
+import { breadcrumbSchema, faqSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = metodologiaContent["es-es"];
+const translations = traducciones("metodologia");
+---
+
+<Layout
+  title={c.seoTitle}
+  description={c.seoDesc}
+  lang="es-es"
+  translations={translations}
+  schema={[
+    breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Metodología", path: "/es-es/metodologia" }]),
+    faqSchema("/es-es/metodologia", c.faqs, "es-es"),
+  ]}
+>
+  <MetodologiaBody lang="es-es" />
+</Layout>

@@ -1,5 +1,6 @@
 // Strings de interfaz compartidos, por idioma. (ES = original; EN/PT traducidos
-// con criterio empresarial — pendientes de revisión humana antes de publicar.)
+// con criterio empresarial — pendientes de revisión humana antes de publicar. ES-ES = español
+// de España, tuteando, a diferencia del usted de ES.)
 import type { Locale } from "./config";
 
 export const email = "hola@teamcubation.com";
@@ -18,6 +19,8 @@ export const ui: Record<Locale, {
   legalPrivacidad: string;
   cierreTexto: string;
   langNombre: string;
+  /** Nombre de cada idioma en el selector, dicho en este idioma. */
+  idiomas: Record<Locale, string>;
 }> = {
   es: {
     cta: "Contáctenos",
@@ -32,7 +35,24 @@ export const ui: Record<Locale, {
     legalTerminos: "Términos y Condiciones",
     legalPrivacidad: "Política de Privacidad",
     cierreTexto: "Conversemos sobre cómo potenciar su compañía con IA.",
-    langNombre: "Español",
+    langNombre: "Español (Latinoamérica)",
+    idiomas: { es: "ES (Latam)", "es-es": "ES (España)", en: "EN", pt: "PT" },
+  },
+  "es-es": {
+    cta: "Contáctanos",
+    skip: "Ir al contenido",
+    navAria: "Navegación principal",
+    footerAria: "Pie de página",
+    footerConoce: "Conoce Teamcubation",
+    footerProgramas: "Programas",
+    footerClaim: "La capacidad queda en las personas.",
+    footerDesc: "Teamcubation entrena a los equipos de las empresas para adoptar la IA y desarrollar software sobre sus propios procesos y proyectos. La capacidad queda en las personas.",
+    footerCopy: "Teamcubation. La experiencia no se enseña: se entrena.",
+    legalTerminos: "Términos y condiciones",
+    legalPrivacidad: "Política de privacidad",
+    cierreTexto: "Hablemos de cómo impulsar tu empresa con la IA.",
+    langNombre: "Español (España)",
+    idiomas: { es: "ES (Latam)", "es-es": "ES (España)", en: "EN", pt: "PT" },
   },
   en: {
     cta: "Contact us",
@@ -48,6 +68,7 @@ export const ui: Record<Locale, {
     legalPrivacidad: "Privacy Policy",
     cierreTexto: "Let's talk about how to power your company with AI.",
     langNombre: "English",
+    idiomas: { es: "ES (Latam)", "es-es": "ES (Spain)", en: "EN", pt: "PT" },
   },
   pt: {
     cta: "Fale conosco",
@@ -63,5 +84,6 @@ export const ui: Record<Locale, {
     legalPrivacidad: "Política de Privacidade",
     cierreTexto: "Vamos conversar sobre como potencializar sua empresa com IA.",
     langNombre: "Português",
+    idiomas: { es: "ES (Latam)", "es-es": "ES (Espanha)", en: "EN", pt: "PT" },
   },
 };

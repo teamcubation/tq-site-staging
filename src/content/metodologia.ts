@@ -1,4 +1,5 @@
 // Contenido de Metodología por idioma. ES = original (v2); EN traducido.
+import type { Locale } from "../i18n/config";
 interface Ficha { titulo: string; ps: string[]; cierreHtml?: string }
 interface QuedaItem { h3: string; pHtml: string }
 interface Paso { titulo: string; p: string }
@@ -24,7 +25,7 @@ export interface MetodologiaContent {
   programasH2: string;
 }
 
-export const metodologiaContent: Record<"es" | "en" | "pt", MetodologiaContent> = {
+export const metodologiaContent: Record<Locale, MetodologiaContent> = {
   es: {
     seoTitle: "Metodología: la experiencia se entrena | Teamcubation",
     seoDesc: "Cómo entrenamos equipos en IA: práctica sobre procesos reales, mentores expertos y seguimiento del avance y el impacto con Teamboarding.",
@@ -84,6 +85,70 @@ export const metodologiaContent: Record<"es" | "en" | "pt", MetodologiaContent> 
       { pregunta: "¿Qué significa doble entrega?", respuesta: "La doble entrega es la solución en producción más el equipo capacitado para sostenerla. Expresa el objetivo de los programas de construcción y automatización de Teamcubation. El alcance concreto se describe en cada programa; Discovery entrega un diagnóstico." },
       { pregunta: "¿Los mentores hacen el trabajo por el equipo?", respuesta: "En los programas de entrenamiento, los mentores guían y los participantes construyen. Incubation combina desarrolladores experimentados y personas en formación en un equipo que trabaja sobre el proyecto de la empresa." },
       { pregunta: "¿Cómo se sigue el avance?", respuesta: "Con Teamboarding, que registra el progreso de las personas y el impacto en los procesos trabajados y genera informes para quienes acompañan el programa dentro de la empresa." },
+    ],
+    programasH2: "Nuestros programas",
+  },
+
+  // Español de España: tutea y usa vocabulario peninsular.
+  "es-es": {
+    seoTitle: "Metodología: la experiencia se entrena | Teamcubation",
+    seoDesc: "Cómo formamos a equipos en IA: práctica sobre procesos reales, mentores expertos y seguimiento del avance y del impacto con Teamboarding.",
+    kicker: "Metodología",
+    heroTituloHtml: 'La experiencia no se enseña: <br /><span class="resaltado">se entrena.</span>',
+    heroBajada: "El entrenamiento tiene lugar dentro del trabajo real: nuestros mentores expertos acompañan a cada equipo y a cada persona mientras resuelven una necesidad concreta del negocio.",
+    heroImgAlt: "Un profesional verde y un mentor naranja cargando juntos una esfera de hormigón",
+    s2: [
+      { h2: "Nosotros vamos a la mesa de trabajo de cada persona.", ps: [
+        "Cuando alguien hace un curso, dice: «Me voy al curso». En Teamcubation somos nosotros los que vamos a la mesa de trabajo de cada persona, a trabajar con ella.",
+        "Partimos de la hoja de cálculo que necesita ordenar, del informe que tiene que preparar o del software que está construyendo. El entrenamiento se hace sobre sus herramientas, sus tareas y las decisiones de su trabajo.",
+      ] },
+      { h2: "El trabajo avanza. La experiencia queda en las personas.", ps: [
+        "Una formación previa es una buena base. Nosotros acompañamos su aplicación a una necesidad concreta: entender el problema, construir una respuesta y comprobar si funciona.",
+        "Así, lo aprendido queda en las personas, junto con el trabajo concreto que han hecho con esos aprendizajes durante el proceso.",
+      ] },
+    ],
+    fichas: [
+      { titulo: "Aprender a pensar en procesos y sistemas.", ps: [
+        "Con la IA, más personas pueden construir soluciones. Para hacerlo con criterio necesitan comprender el problema: dividirlo en pasos, identificar qué información entra, qué reglas y excepciones existen y cómo afecta cada cambio al resto.",
+        "Esa forma de pensar, habitual en el desarrollo de software, también es útil en finanzas, operaciones o recursos humanos. Nuestra experiencia formando a desarrolladores guía cómo acompañamos a los equipos de negocio.",
+      ] },
+      { titulo: "Un mentor para desarrollar criterio.", ps: [
+        "El criterio es saber qué problema abordar y cuándo la solución sirve.",
+        "El mentor ayuda a ordenar el problema, cuestionar supuestos, desbloquear el trabajo y evaluar resultados. A medida que avanza, el equipo aprende a explicar sus decisiones, detectar errores y resolver con más autonomía.",
+      ], cierreHtml: 'El <span class="resaltado">criterio</span> se forma haciendo.' },
+    ],
+    confianza: {
+      h2: "La confianza se construye con experiencia.",
+      p: "Entender una explicación o un concepto nuevo es el principio. Aplicarlo, probar, equivocarse y corregir sobre una tarea propia permite reconocer qué funciona y por qué. Esa experiencia es la base para afrontar el siguiente problema y adoptar la tecnología con naturalidad.",
+    },
+    acomp: {
+      h2Html: 'Acompañamiento humano, guiado por <span class="resaltado">datos.</span>',
+      guiasH3: "Guías expertos.",
+      guiasP: "En los programas de entrenamiento, los mentores guían y los participantes construyen. Incubation combina desarrolladores con experiencia y personas en formación en un equipo que trabaja sobre el proyecto de la empresa.",
+      tbH3: "Teamboarding.",
+      tbP: "Teamboarding es la plataforma propia de Teamcubation que registra el avance de cada persona y el impacto en cada proceso, personaliza el entrenamiento y genera los informes que recibe el sponsor.",
+      nota: "El sponsor es el responsable del programa dentro de tu empresa.",
+      linkLabel: "Conoce la medición en Teamboarding",
+    },
+    pasosH2: "¿Cómo se trabaja, en concreto?",
+    pasos: [
+      { titulo: "1. Entrenar sobre el trabajo real.", p: "Un guía experto trabaja junto al equipo con sus herramientas y tareas. Cada participante gana experiencia mientras avanza en un problema que conoce." },
+      { titulo: "2. Medir el avance.", p: "Teamboarding registra el progreso de las personas y el impacto en los procesos trabajados. Los responsables reciben informes para seguir el recorrido." },
+      { titulo: "3. Mantener lo aprendido.", p: "El objetivo es que el equipo pueda usar lo construido y afrontar el siguiente problema con más autonomía. La entrega y el acompañamiento se definen según cada programa." },
+    ],
+    quedaImgAlt: "Figuras subiendo una montaña de hormigón cargadas con piezas ámbar",
+    quedaH2: "¿Qué queda al terminar?",
+    queda: [
+      { h3: "IA aplicada a las tareas.", pHtml: 'Starter AI entrena el uso de herramientas sobre las tareas de cada persona.<br><a class="enlace" href="/es-es/servicios/starter-ai/">Ver Starter AI</a>' },
+      { h3: "Procesos y herramientas propios.", pHtml: 'Los programas de automatización y construcción trabajan sobre procesos o aplicaciones concretos y preparan al equipo para mantenerlos, con el alcance definido en cada programa. <a class="enlace" href="/es-es/servicios/">Compara los programas</a>' },
+      { h3: "Software y desarrolladores formados en el proyecto.", pHtml: 'Incubation combina la construcción de software con la formación de desarrolladores que pueden incorporarse a la empresa. <a class="enlace" href="/es-es/servicios/incubation/">Ver Incubation</a>' },
+    ],
+    faqH2: "Preguntas sobre la metodología.",
+    faqs: [
+      { pregunta: "¿Qué significa on-the-job?", respuesta: "Significa que el entrenamiento se hace sobre las tareas de la persona. En Teamcubation, cada participante aprende trabajando en una necesidad propia, acompañado por un guía experto." },
+      { pregunta: "¿Qué significa doble entrega?", respuesta: "La doble entrega es la solución en producción más el equipo formado para mantenerla. Expresa el objetivo de los programas de construcción y automatización de Teamcubation. El alcance concreto se describe en cada programa; Discovery entrega un diagnóstico." },
+      { pregunta: "¿Los mentores hacen el trabajo por el equipo?", respuesta: "En los programas de entrenamiento, los mentores guían y los participantes construyen. Incubation combina desarrolladores con experiencia y personas en formación en un equipo que trabaja sobre el proyecto de la empresa." },
+      { pregunta: "¿Cómo se sigue el avance?", respuesta: "Con Teamboarding, que registra el progreso de las personas y el impacto en los procesos trabajados, y genera informes para quienes acompañan el programa dentro de la empresa." },
     ],
     programasH2: "Nuestros programas",
   },

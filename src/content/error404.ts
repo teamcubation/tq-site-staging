@@ -1,5 +1,6 @@
 // Contenido de la página 404 por idioma. ES = original; EN y PT traducidos (pendientes de
 // revisión humana, como el resto del sitio).
+import type { Locale } from "../i18n/config";
 export interface Error404Content {
   tituloHtml: string;
   parrafos: string[];
@@ -8,7 +9,7 @@ export interface Error404Content {
   imagenAlt: string;
 }
 
-export const error404Content: Record<"es" | "en" | "pt", Error404Content> = {
+export const error404Content: Record<Locale, Error404Content> = {
   es: {
     tituloHtml: '404 <span class="resaltado">not found</span>',
     parrafos: [
@@ -22,6 +23,20 @@ export const error404Content: Record<"es" | "en" | "pt", Error404Content> = {
       contacto: "Ir al formulario de contacto",
     },
     imagenAlt: "Una figura verde se encoge de hombros junto al hueco vacío de un bloque de concreto",
+  },
+  "es-es": {
+    tituloHtml: '404 <span class="resaltado">not found</span>',
+    parrafos: [
+      "Pero no te preocupes: equivocarse es parte del método. Nosotros lo decimos todo el rato: la experiencia es lo que queda después de hacer, equivocarse, aprender, volver a hacer y, por fin, entender.",
+      "Has hecho clic en un enlace o has escrito la URL, y hay dos opciones: tenemos un enlace roto o te has equivocado de URL. Ahora toca entender qué ha pasado y resolverlo.",
+    ],
+    enlacesAria: "Para seguir navegando",
+    enlaces: {
+      inicio: "Volver al inicio",
+      servicios: "Conoce los servicios",
+      contacto: "Ir al formulario de contacto",
+    },
+    imagenAlt: "Una figura verde se encoge de hombros junto al hueco vacío de un bloque de hormigón",
   },
   en: {
     tituloHtml: '404 <span class="resaltado">not found</span>',

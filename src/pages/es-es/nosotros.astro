@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import NosotrosBody from "../../components/pages/NosotrosBody.astro";
+import { nosotrosContent } from "../../content/nosotros";
+import { breadcrumbSchema, equipoSchema, faqSchema, ids } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = nosotrosContent["es-es"];
+const equipo = await equipoSchema("es-es");
+const translations = traducciones("nosotros");
+---
+
+<Layout
+  title={c.seoTitle}
+  description={c.seoDesc}
+  lang="es-es"
+  translations={translations}
+  schema={[
+    breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Nosotros", path: "/es-es/nosotros" }]),
+    ...equipo,
+    faqSchema("/es-es/nosotros", [{ pregunta: c.defQ.h2, respuesta: c.defQ.ps.join(" ") }], "es-es"),
+  ]}
+  webPage={{ type: "AboutPage", mainEntity: ids.organization }}
+>
+  <NosotrosBody lang="es-es" />
+</Layout>

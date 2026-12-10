@@ -1,7 +1,7 @@
 ---
 // 404. GitHub Pages sirve este mismo archivo en cualquier URL que no existe, así que la página
-// trae los tres idiomas y el script del <head> elige uno antes de que se pinte: el del prefijo
-// de la URL (/en/, /pt/); si no tiene, el de la página del sitio de la que viene el visitante;
+// trae todos los idiomas y el script del <head> elige uno antes de que se pinte: el del prefijo
+// de la URL (/es-es/, /en/, /pt/); si no tiene, el de la página del sitio de la que viene el visitante;
 // si llegó de afuera, el del navegador (como el redirect de la raíz en Layout.astro). El script
 // del final del <body> quita las otras versiones antes de que corran los scripts del header.
 import "../styles/global.css";
@@ -25,9 +25,9 @@ const homes = Object.fromEntries(locales.map((l) => [l, rutas.home[l].path])) as
 
     <script is:inline>
       (function () {
-        // Idioma de una ruta del dominio: /en/ y /pt/ por prefijo; el blog es español salvo /blog/en/.
+        // Idioma de una ruta del dominio: /es-es/, /en/ y /pt/ por prefijo; el blog es español salvo /blog/en/.
         function idioma(ruta) {
-          var m = /^\/(en|pt)(\/|$)/.exec(ruta);
+          var m = /^\/(es-es|en|pt)(\/|$)/.exec(ruta);
           if (m) return m[1];
           if (/^\/blog(\/|$)/.test(ruta)) return /^\/blog\/en(\/|$)/.test(ruta) ? "en" : "es";
           return null;
@@ -41,7 +41,8 @@ const homes = Object.fromEntries(locales.map((l) => [l, rutas.home[l].path])) as
         }
         if (!lang) {
           var nav = (navigator.language || "").toLowerCase();
-          lang = nav.indexOf("en") === 0 ? "en" : nav.indexOf("pt") === 0 ? "pt" : "es";
+          lang = nav.indexOf("en") === 0 ? "en" : nav.indexOf("pt") === 0 ? "pt"
+            : nav === "es-es" || /^(ca|eu|gl)(-|$)/.test(nav) ? "es-es" : "es";
         }
         document.documentElement.lang = lang;
       })();
@@ -76,5 +77,6 @@ const homes = Object.fromEntries(locales.map((l) => [l, rutas.home[l].path])) as
   .version-idioma { display: contents; }
   html[lang="es"] .version-idioma:not([data-idioma="es"]),
   html[lang="en"] .version-idioma:not([data-idioma="en"]),
-  html[lang="pt"] .version-idioma:not([data-idioma="pt"]) { display: none; }
+  html[lang="pt"] .version-idioma:not([data-idioma="pt"]),
+  html[lang="es-es"] .version-idioma:not([data-idioma="es-es"]) { display: none; }
 </style>

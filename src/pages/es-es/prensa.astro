@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PrensaBody from "../../components/pages/PrensaBody.astro";
+import { prensaContent, todasLasNotas, ACTUALIZADO, faqsPrensa } from "../../content/prensa";
+import { breadcrumbSchema, faqSchema, prensaSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = prensaContent["es-es"];
+const translations = traducciones("prensa");
+const lista = prensaSchema(todasLasNotas.map((n) => ({ titulo: n.titulo["es-es"], url: n.url })), "/es-es/prensa");
+---
+
+<Layout
+  title={c.seoTitle}
+  description={c.seoDesc}
+  lang="es-es"
+  translations={translations}
+  schema={[
+    breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Prensa", path: "/es-es/prensa" }]),
+    lista,
+    faqSchema("/es-es/prensa", faqsPrensa(c), "es-es"),
+  ]}
+  webPage={{ type: "CollectionPage", mainEntity: lista["@id"], dateModified: ACTUALIZADO }}
+>
+  <PrensaBody lang="es-es" />
+</Layout>

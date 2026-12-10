@@ -1,4 +1,5 @@
 // Contenido de la página Servicios (índice) por idioma. ES = original (v2); EN traducido.
+import type { Locale } from "../i18n/config";
 interface CapaTxt { titulo: string; etiqueta: string; bajada: string; keys: string[] }
 interface CardItem { nombre: string; necesita: string; resumen: string; publico: string; duracion: string; foco: string }
 interface PrimerPasoCol { h3: string; pHtml: string }
@@ -15,7 +16,7 @@ export interface ServiciosContent {
   panel: { h2: string; p1: string; p2: string; links: { label: string; routeKey: string }[] };
 }
 
-export const serviciosContent: Record<"es" | "en" | "pt", ServiciosContent> = {
+export const serviciosContent: Record<Locale, ServiciosContent> = {
   es: {
     seoTitle: "Servicios de adopción de IA y talento | Teamcubation",
     seoDesc: "Compare ocho servicios según su equipo y su objetivo: adoptar IA, automatizar procesos, crear aplicaciones o desarrollar software formando talento.",
@@ -55,6 +56,51 @@ export const serviciosContent: Record<"es" | "en" | "pt", ServiciosContent> = {
       links: [
         { label: "Conocer la metodología", routeKey: "metodologia" },
         { label: "Conocer Teamboarding", routeKey: "teamboarding" },
+        { label: "Prensa y entrevistas", routeKey: "prensa" },
+      ],
+    },
+  },
+
+  // Español de España: tutea y usa vocabulario peninsular.
+  "es-es": {
+    seoTitle: "Servicios de adopción de IA y talento | Teamcubation",
+    seoDesc: "Compara ocho servicios según tu equipo y tu objetivo: adoptar la IA, automatizar procesos, crear aplicaciones o desarrollar software formando talento.",
+    hero: {
+      kicker: "Servicios",
+      tituloHtml: 'Programas de IA y formación de talento para <span class="resaltado">tu empresa.</span>',
+      bajada: "Teamcubation ofrece ocho servicios para identificar oportunidades de IA, entrenar a equipos de negocio, formar especialistas internos y desarrollar software mientras se forman desarrolladores. El punto de partida depende de tus necesidades y de la experiencia de tus equipos.",
+      imgAlt: "Figuras verdes y naranjas atravesando juntas un anillo ámbar",
+    },
+    tituloCapas: "¿Qué podemos conseguir juntos?",
+    labels: { necesita: "Si necesitas:", publico: "Para quién:", duracion: "Duración:", foco: "Enfoque:" },
+    capas: [
+      { titulo: "Que las personas de tu empresa aprovechen la IA para trabajar con mayor eficiencia.", etiqueta: "Capa de superficie — equipos de negocio.", bajada: "Tus equipos conocen las tareas que necesitan mejorar. El entrenamiento parte de ese conocimiento y trabaja sobre sus herramientas y procesos.", keys: ["starter", "booster", "intensivo"] },
+      { titulo: "Que las personas más avanzadas en el uso de la IA puedan construir tecnología.", etiqueta: "Capa intermedia — construcción con IA.", bajada: "Los perfiles de negocio pueden crear herramientas internas. Los perfiles técnicos pueden profundizar en integraciones y procesos de mayor complejidad.", keys: ["vibecode", "builders"] },
+      { titulo: "Incorporar talento y nuevas habilidades tecnológicas a tu equipo de desarrollo.", etiqueta: "Núcleo tecnológico — equipos de desarrollo.", bajada: "Entrenamos a los equipos de desarrollo para incorporar la IA y formamos desarrolladores mientras construyen el software que la empresa necesita.", keys: ["dev", "incubation"] },
+    ],
+    items: {
+      starter: { nombre: "Starter AI", necesita: "Usar la IA en las tareas diarias", resumen: "Equipos sin experiencia previa aprenden a usar la IA en sus tareas y con las herramientas que ya tienen.", publico: "Equipos no técnicos, hasta 16 personas", duracion: "Un mes", foco: "Aplicación de herramientas a tareas propias" },
+      booster: { nombre: "Booster AI", necesita: "Automatizar procesos del equipo", resumen: "Equipos de negocio automatizan sus propios procesos con IA y agentes, acompañados por mentores expertos.", publico: "Equipos de negocio, hasta 8 personas", duracion: "Cinco semanas", foco: "Automatización con IA y agentes" },
+      intensivo: { nombre: "Booster AI Intensivo", necesita: "Probar un piloto acotado", resumen: "Seis personas en tres parejas construyen una primera automatización real por pareja, en un piloto acotado.", publico: "Seis personas en tres parejas", duracion: "Una semana", foco: "Primera automatización real por pareja" },
+      vibecode: { nombre: "VibeCode Studio", necesita: "Crear aplicaciones internas", resumen: "Equipos que ya usan la IA construyen microaplicaciones de negocio, sin programación tradicional.", publico: "Equipos que ya han adoptado la IA, hasta 8 personas", duracion: "Dos meses", foco: "Microaplicaciones de negocio" },
+      builders: { nombre: "AI Builders", necesita: "Desarrollar capacidad técnica de automatización", resumen: "Perfiles técnicos se forman para construir automatizaciones complejas e integraciones entre sistemas dentro de su empresa.", publico: "Perfiles técnicos, hasta 3 personas", duracion: "Cuatro meses, a jornada completa", foco: "Automatizaciones complejas e integraciones" },
+      dev: { nombre: "Booster AI Dev", necesita: "Incorporar la IA al desarrollo", resumen: "Equipos de desarrollo incorporan herramientas y agentes de IA en su sprint y sus repositorios.", publico: "Equipos de desarrollo, hasta 8 personas", duracion: "Un mes", foco: "Adopción sobre el sprint real" },
+      incubation: { nombre: "Incubation", necesita: "Construir software y formar desarrolladores", resumen: "Software construido mientras se forman los desarrolladores que después pueden incorporarse a tu equipo.", publico: "Organización y equipo mixto de Teamcubation", duracion: "Seis meses", foco: "Software y formación sobre el proyecto" },
+    },
+    primerPaso: {
+      h2: "El primer paso depende de tu punto de partida.",
+      cols: [
+        { h3: "¿Tu equipo todavía no usa la IA?", pHtml: 'Starter AI trabaja con las herramientas y las tareas de cada persona para construir una base de uso cotidiano. <a class="enlace" href="/es-es/servicios/starter-ai/">Empieza con Starter AI</a>' },
+        { h3: "¿Ya usa la IA y quiere automatizar procesos?", pHtml: 'Booster AI acompaña la automatización de procesos propios. Booster AI Intensivo permite conocer el método con un piloto acotado de una semana. <a class="enlace" href="/es-es/servicios/booster-ai/">Ver Booster AI</a> · <a class="enlace" href="/es-es/servicios/booster-ai-intensivo/">Ver el formato Intensivo</a>' },
+      ],
+    },
+    panel: {
+      h2: "Una forma de construir experiencia.",
+      p1: "Los programas de entrenamiento trabajan sobre necesidades concretas con mentores expertos y seguimiento en Teamboarding. Discovery define prioridades; Incubation combina desarrollo de software y formación dentro del proyecto.",
+      p2: "Starter AI y Booster AI incluyen Charlas AI como punto de partida y acompañamiento a los líderes.",
+      links: [
+        { label: "Conoce la metodología", routeKey: "metodologia" },
+        { label: "Conoce Teamboarding", routeKey: "teamboarding" },
         { label: "Prensa y entrevistas", routeKey: "prensa" },
       ],
     },

@@ -3,9 +3,10 @@ import Layout from "../../layouts/Layout.astro";
 import MetodologiaBody from "../../components/pages/MetodologiaBody.astro";
 import { metodologiaContent } from "../../content/metodologia";
 import { breadcrumbSchema, faqSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
 
 const c = metodologiaContent.pt;
-const translations = { es: "/metodologia", en: "/en/methodology", pt: "/pt/metodologia" };
+const translations = traducciones("metodologia");
 ---
 
 <Layout

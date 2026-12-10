@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HomeBody from "../../components/home/HomeBody.astro";
+import { ids } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const translations = traducciones("home");
+---
+
+<Layout
+  title="Teamcubation — Adopción real de la IA: la experiencia se entrena"
+  description="Entrenamos a tus equipos para adoptar la IA con impacto real en el negocio. Aprenden trabajando sobre procesos y proyectos reales, guiados por mentores expertos."
+  lang="es-es"
+  webPage={{ mainEntity: ids.organization }}
+  translations={translations}
+>
+  <HomeBody lang="es-es" />
+</Layout>

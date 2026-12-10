@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import TeamboardingBody from "../../components/pages/TeamboardingBody.astro";
+import { teamboardingContent } from "../../content/teamboarding";
+import { breadcrumbSchema, faqSchema, ids, teamboardingSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = teamboardingContent["es-es"];
+const translations = traducciones("teamboarding");
+---
+
+<Layout
+  title={c.seoTitle}
+  description={c.seoDesc}
+  lang="es-es"
+  translations={translations}
+  schema={[
+    teamboardingSchema("es-es"),
+    breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Teamboarding", path: "/es-es/teamboarding" }]),
+    faqSchema("/es-es/teamboarding", c.faqs, "es-es"),
+  ]}
+  webPage={{ mainEntity: ids.teamboarding }}
+>
+  <TeamboardingBody lang="es-es" />
+</Layout>

@@ -15,9 +15,11 @@ const { lang = defaultLocale } = Astro.props;
 const c = teamboardingContent[lang];
 
 const capturas = import.meta.glob<{ default: ImageMetadata }>("../../assets/teamboarding/*/*.webp", { eager: true });
+// ES de España usa las capturas en español: la plataforma no tiene una versión para España.
+const carpeta = lang === "es-es" ? "es" : lang;
 const captura = (clave: string) => {
-  const archivo = capturas[`../../assets/teamboarding/${lang}/${clave}.webp`];
-  if (!archivo) throw new Error(`Falta la captura ${lang}/${clave}.webp`);
+  const archivo = capturas[`../../assets/teamboarding/${carpeta}/${clave}.webp`];
+  if (!archivo) throw new Error(`Falta la captura ${carpeta}/${clave}.webp`);
   return archivo.default;
 };
 // Ancho de la captura (ver el CSS): apilada ocupa el panel; al lado del texto mide hasta 776 px.

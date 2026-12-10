@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CasosBody from "../../components/pages/CasosBody.astro";
+import { casosContent } from "../../content/casos";
+import { breadcrumbSchema } from "../../lib/seo";
+import { traducciones } from "../../i18n/routes";
+
+const c = casosContent["es-es"];
+const translations = traducciones("casos");
+---
+
+<Layout
+  title={c.seoTitle}
+  description={c.seoDesc}
+  lang="es-es"
+  translations={translations}
+  schema={[breadcrumbSchema([{ name: "Inicio", path: "/es-es/" }, { name: "Clientes", path: "/es-es/casos" }])]}
+>
+  <CasosBody lang="es-es" />
+</Layout>

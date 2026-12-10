@@ -3,7 +3,7 @@ import "../styles/global.css";
 import HeadComun from "../components/HeadComun.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { defaultLocale, type Locale } from "../i18n/config";
+import { defaultLocale, langTag, type Locale } from "../i18n/config";
 import { conBarra } from "../i18n/routes";
 import { SITE, langCode, organizationSchema, websiteSchema, webPageSchema } from "../lib/seo";
 import { ui } from "../i18n/ui";
@@ -42,21 +42,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // OG apunta al dominio donde vive el build (staging) para que la preview
 // resuelva; canonical/hreflang siguen en producción (SITE.url / Astro.site).
 const ogUrl = new URL(Astro.url.pathname, SITE.deployUrl).href;
-// OG por idioma (og-es/en/pt). Se puede override con la prop `image`.
-const ogImage = new URL(image ?? `/og/og-${lang}.png`, SITE.deployUrl).href;
+// OG por idioma (og-es/en/pt; ES de España usa la de español). Se puede override con la prop `image`.
+const ogImage = new URL(image ?? `/og/og-${lang === "es-es" ? "es" : lang}.png`, SITE.deployUrl).href;
 
-const ogLocales: Record<Locale, string> = { es: "es_AR", en: "en_US", pt: "pt_BR" };
+const ogLocales: Record<Locale, string> = { es: "es_AR", "es-es": "es_ES", en: "en_US", pt: "pt_BR" };
 
 // hreflang: solo si hay traducciones declaradas (evita alternates rotos). Con barra
 // final, igual que el canonical.
 const alternates = translations
   ? Object.entries(translations).map(([loc, path]) => ({
-      loc,
+      loc: langTag[loc as Locale],
       href: new URL(conBarra(path!), Astro.site).href,
     }))
   : [];
-// x-default: la versión en español, la misma en las tres páginas del grupo.
-const xDefault = alternates.find((a) => a.loc === defaultLocale)?.href;
+// x-default: la versión en español de Latinoamérica, la misma en todas las páginas del grupo.
+const xDefault = alternates.find((a) => a.loc === langTag[defaultLocale])?.href;
 
 // JSON-LD: Organization, WebSite y WebPage en todas las páginas, más los nodos propios
 // de cada una. El WebPage enlaza el BreadcrumbList y el FAQPage de la página, si tiene.
@@ -86,7 +86,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={langTag[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -108,6 +108,8 @@ const jsonLd = {
         var target = null;
         if (lang.indexOf("en") === 0) target = "/en/";
         else if (lang.indexOf("pt") === 0) target = "/pt/";
+        // Español de España, y catalán, euskera y gallego (casi siempre navegadores en España).
+        else if (lang === "es-es" || /^(ca|eu|gl)(-|$)/.test(lang)) target = "/es-es/";
         if (target) {
           sessionStorage.setItem("lang-redirected", "1");
           window.location.replace(target);
