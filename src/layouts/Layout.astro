@@ -3,8 +3,8 @@ import "../styles/global.css";
 import HeadComun from "../components/HeadComun.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { defaultLocale, langTag, type Locale } from "../i18n/config";
-import { conBarra } from "../i18n/routes";
+import { defaultLocale, langTag, locales, type Locale } from "../i18n/config";
+import { conBarra, rutas } from "../i18n/routes";
 import { SITE, langCode, organizationSchema, websiteSchema, webPageSchema } from "../lib/seo";
 import { ui } from "../i18n/ui";
 
@@ -39,6 +39,8 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// La home de cada idioma lleva la verificación del perfil de empresa (pedida el 2026-12-10).
+const esHome = locales.some((l) => conBarra(Astro.url.pathname) === rutas.home[l].path);
 // OG apunta al dominio donde vive el build (staging) para que la preview
 // resuelva; canonical/hreflang siguen en producción (SITE.url / Astro.site).
 const ogUrl = new URL(Astro.url.pathname, SITE.deployUrl).href;
@@ -122,6 +124,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {esHome && <meta name="business-profile-verification" content="LWOedwEhkrtZRjHwvRc35bvo21xx0LZ-di5mqhUDwZ4" />}
 
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.loc} href={a.href} />
